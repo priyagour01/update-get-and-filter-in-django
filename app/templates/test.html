@@ -1,0 +1,26 @@
+<h1>GET Result</h1>
+
+{% if student %}
+<p>{{ student.name }} | {{ student.course }}</p>
+{% else %}
+<p>Not Found</p>
+{% endif %}
+
+<hr>
+
+<h1>FILTER Result</h1>
+
+{% if students %}
+    {% for s in students %}
+        <p>
+            {{ s.name }} | {{ s.course }} | {{ s.age }}
+            <a href="/update/{{ s.id }}">Edit</a>
+            <a href="/delete/{{ s.id }}">Delete</a>
+        </p>
+    {% endfor %}
+{% else %}
+    <p>No Data Found</p>
+{% endif %}
+
+<br>
+<a href="/add/">Add Student</a>
